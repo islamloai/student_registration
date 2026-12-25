@@ -1123,63 +1123,122 @@ from traceback import print_tb
 # with open("expense.json","r")as file:
 #     expense = json.load(file)
 #     print(expense)
+# import json
+#
+# class Product:
+#     def __init__(self,name:str,price:int,quantity:int):
+#         self.name = name
+#         self.price = price
+#         self.quantity = quantity
+#
+#     def total_price(self):
+#         return self.price * self.quantity
+#     def get_status(self):
+#         if self.quantity>0:
+#             return "in the stock"
+#         else:
+#             return "out of stock"
+# def add_product():
+#     while True:
+#         try:
+#             name = input("Enter product name: ")
+#             price = int(input("Enter product price: "))
+#             quantity = int(input("Enter product quantity: "))
+#             if price < 0 or quantity < 0:
+#                 print("Price and quantity cannot be negative")
+#                 continue
+#             product = Product(name, price, quantity)
+#             return {
+#                 "name":name,
+#                 "price":price,
+#                 "quantity":quantity,
+#                 "total_price":product.total_price(),
+#                 "status":product.get_status()
+#             }
+#         except:
+#             print("please enter a valid input")
+# product = []
+# with open("products.json", "r") as f:
+#     product = json.load(f)
+# while True:
+#     print("1 - Add product")
+#     print("2 - Show products")
+#     print("3 - save product")
+#     print("4 - Exit")
+#     choice =input("Enter your choice: ")
+#     if choice == "1":
+#         product.append(add_product())
+#         print("Product added successfully!")
+#
+#     elif choice == "2":
+#         for i in product:
+#             print(i)
+#     elif choice == "3":
+#         with open("products.json","w") as f:
+#                 json.dump(product,f)
+#
+#     elif choice == "4":
+#         print("Exiting...")
+#         break
+#     else :
+#         print("please enter a valid input")
 import json
+from avg import average
 
-class Product:
-    def __init__(self,name:str,price:int,quantity:int):
+class Student:
+    def __init__(self,name:str,grade:int):
         self.name = name
-        self.price = price
-        self.quantity = quantity
-
-    def total_price(self):
-        return self.price * self.quantity
-    def get_status(self):
-        if self.quantity>0:
-            return "in the stock"
+        self.grade = grade
+    def get_grade(self):
+        if 100>=self.grade>=50:
+            return "pass"
         else:
-            return "out of stock"
-def add_product():
+            return "fail"
+def add_student():
     while True:
         try:
-            name = input("Enter product name: ")
-            price = int(input("Enter product price: "))
-            quantity = int(input("Enter product quantity: "))
-            if price < 0 or quantity < 0:
-                print("Price and quantity cannot be negative")
+            name = input("Enter Student Name: ")
+            grade = int(input("Enter Student Grade: "))
+            if  0>grade or grade>100:
+                print("the grade is out of range")
                 continue
-            product = Product(name, price, quantity)
+            student1 = Student(name,grade)
             return {
-                "name":name,
-                "price":price,
-                "quantity":quantity,
-                "total_price":product.total_price(),
-                "status":product.get_status()
+                "name":student1.name,
+                "grade":student1.grade,
+                "get_grade":student1.get_grade()
             }
         except:
-            print("please enter a valid input")
-product = []
-with open("products.json", "r") as f:
-    product = json.load(f)
+            print("Invalid Student Name")
+
+student = []
+try:
+    with open("student.json", "r") as f:
+        student = json.load(f)
+except (FileNotFoundError, json.JSONDecodeError):
+    student = []
+
 while True:
-    print("1 - Add product")
-    print("2 - Show products")
-    print("3 - save product")
-    print("4 - Exit")
-    choice =input("Enter your choice: ")
-    if choice == "1":
-        product.append(add_product())
-        print("Product added successfully!")
+       print("1 - Add Student")
+       print("2 - Show All Students")
+       print("3 - Calculate Average")
+       print("4 - Exit")
+       choice = input("Enter your choice: ")
+       if choice == "1":
+           if len(student)<=5:
+               student.append(add_student())
+           else:
+               print("student list is full")
 
-    elif choice == "2":
-        for i in product:
-            print(i)
-    elif choice == "3":
-        with open("products.json","w") as f:
-                json.dump(product,f)
-
-    elif choice == "4":
-        print("Exiting...")
-        break
-    else :
-        print("please enter a valid input")
-
+       elif choice == "2":
+           for i in student:
+               print(i)
+       elif choice == "3":
+           print(average(student))
+       elif choice == "4":
+           with open("student.json", "w") as f:
+               json.dump(student, f)
+           print("Exit")
+           break
+       else:
+           print("Invalid Choice")
