@@ -1210,7 +1210,16 @@ def add_student():
             }
         except:
             print("Invalid Student Name")
+def del_student():
+    name = input("Enter Student Name: ")
 
+    for i in student:
+        if i["name"] == name:
+            student.remove(i)
+            print("Student deleted")
+            return
+
+    print("Student not found")
 student = []
 try:
     with open("student.json", "r") as f:
@@ -1220,22 +1229,24 @@ except (FileNotFoundError, json.JSONDecodeError):
 
 while True:
        print("1 - Add Student")
-       print("2 - Show All Students")
-       print("3 - Calculate Average")
-       print("4 - Exit")
+       print("2 - Delete Student")
+       print("3 - Show All Students")
+       print("4 - Calculate Average")
+       print("5 - Exit")
        choice = input("Enter your choice: ")
        if choice == "1":
            if len(student)<=5:
                student.append(add_student())
            else:
                print("student list is full")
-
        elif choice == "2":
+           del_student()
+       elif choice == "3":
            for i in student:
                print(i)
-       elif choice == "3":
-           print(average(student))
        elif choice == "4":
+           print(average(student))
+       elif choice == "5":
            with open("student.json", "w") as f:
                json.dump(student, f)
            print("Exit")
